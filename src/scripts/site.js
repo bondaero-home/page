@@ -14,6 +14,10 @@
     mnav.querySelectorAll('nav a').forEach(function(a){ a.addEventListener('click', close); });
   }
 
+  /* 카카오톡 상담: 링크는 채널홈(컴퓨터용). 휴대폰이면 바로 채팅 링크로 바꾼다 (채팅 링크는 휴대폰에서만 작동) */
+  var isPhone = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (isPhone) document.querySelectorAll('a[data-kakao-chat]').forEach(function(a){ a.href = a.getAttribute('data-kakao-chat'); });
+
   if (isHome) return; /* 메인은 자체 스크립트가 아래 기능을 이미 가지고 있음 */
 
   /* 맨 위로 */

@@ -35,6 +35,9 @@ export const business = {
 
   areaServed: ['청주시', '오창', '오송', '청원구'],
   mapUrl: 'https://map.naver.com/p/entry/place/1928365165',
+  // 카카오톡 채널. url = 채널홈(컴퓨터용), chatUrl = 바로 채팅(휴대폰에서만 작동).
+  // 링크는 url로 만들고, 휴대폰이면 scripts/site.js가 data-kakao-chat 값(chatUrl)으로 바꾼다. url이 비면 버튼이 '준비 중'으로 보인다.
+  kakao: { id: '@bondaero', url: 'https://pf.kakao.com/_xnawuX', chatUrl: 'https://pf.kakao.com/_xnawuX/chat' },
   naverPlaceId: '1928365165',
 
   // 홈페이지 대표 이미지(OG 기본)

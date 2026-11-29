@@ -21,6 +21,7 @@ npm run workers:deploy # 수동 Workers 배포 (Cloudflare 로그인 필요)
 src/
 ├─ pages/          각 페이지 (한글 .html URL 유지: 서비스.html 등)
 │  ├─ index.astro  서비스.astro  서비스과정.astro  FAQ.astro  문의.astro
+│  ├─ 커튼관리.astro           원단별 커튼 관리 가이드(요약표·펼쳐 보기·블라인드 청소·라벨 사진 상담)
 │  ├─ 블로그.astro              블로그 목록(최근 시공사례 크게 + 분류 필터, /블로그#cases = 시공사례만)
 │  ├─ 블로그/[...slug].astro    블로그 글 상세(사진 갤러리·정보 카드·FAQ·이전/다음)
 │  ├─ 블로그/category/[category].astro · 블로그/tag/[tag].astro   필터 페이지
