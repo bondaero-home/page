@@ -42,7 +42,11 @@ h1,h2,h3,h4{color:var(--ink);margin:0;font-weight:700;letter-spacing:-.04em}
 
 /* ---------- hero (영상 + 흰 글씨) ---------- */
 .hero{position:relative;height:calc(100vh - 100px);min-height:620px;max-height:900px;overflow:hidden;background:#2b2e28}
-.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);animation:heroZoom 2.4s cubic-bezier(.215,.61,.355,1) forwards}
+.hero-video,.hero-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);animation:heroZoom 2.4s cubic-bezier(.215,.61,.355,1) forwards}
+.hero-poster{display:contents}
+/* 표지(img)를 아래에 깔고, 영상은 실제 재생이 시작된 뒤(.is-playing)에만 보인다. 표지가 영상 첫 프레임이라 바뀌어도 튀지 않는다. */
+.hero-video{opacity:0;transition:opacity .4s}
+.hero-video.is-playing{opacity:1}
 @keyframes heroZoom{to{transform:scale(1)}}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,22,18,.55) 0%,rgba(20,22,18,.25) 45%,rgba(20,22,18,0) 70%),linear-gradient(0deg,rgba(20,22,18,.35) 0%,rgba(20,22,18,0) 45%)}
 .hero-copy{position:absolute;left:max(40px,calc((100vw - 1170px)/2 + 20px));bottom:110px;max-width:680px;color:#fff}
@@ -749,8 +753,8 @@ body.lock{overflow:hidden}
 
 /* ---------- 실제 사이트 보강 ---------- */
 /* 영상 첫 프레임이 그려지기 전 검은 화면이 보이지 않도록 poster를 배경으로 깐다 */
-.hero,.hero-video{background:#2b2e28 url(/images/hero-poster-v25.jpg) center/cover no-repeat;background-image:image-set(url(/images/hero-poster-v25.webp) type("image/webp"),url(/images/hero-poster-v25.jpg) type("image/jpeg"))}
-@media (max-width:768px){.hero,.hero-video{background-image:url(/images/hero-poster-v25-mobile.webp)}}
+/* 히어로 표지는 index.astro의 <picture class="hero-poster">가 담당한다 (CSS 배경으로 두면 LCP 요소가 섹션이 된다) */
+.hero,.hero-video{background-color:#2b2e28}
 .skip{position:absolute;left:-9999px;top:0;z-index:100;background:var(--primary-deep);color:#fff;padding:10px 16px}
 .skip:focus{left:12px;top:12px}
 /* 블로그 본문 표: 모서리를 둥글게, 좁은 화면에서는 가로 스크롤 */
