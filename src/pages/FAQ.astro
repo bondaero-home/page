@@ -85,7 +85,7 @@ const ARROW = '<svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="curren
         <p class="eyebrow">Contact us</p>
         <h2 class="h2">여기 없는 질문은,<br />전화 한 통이면 됩니다</h2>
         <p>궁금한 게 더 있으시면 편하게 전화 주세요. 진행 방법과 대략적인 가격대를 바로 알려드려요. 청주·오창·오송 방문 실측 무료입니다.</p>
-        <div class="info"><span>매장 {business.storePhone} · 휴대폰 {business.phone}</span><span>{business.hours.display} · {business.hours.holiday}</span></div>
+        <div class="info"><span>상담 전화 {business.phone} · 매장 {business.storePhone}</span><span>{business.hours.display} · {business.hours.holiday}</span></div>
         <div class="actions">
           <a class="btn btn-primary" href={`tel:${business.phone}`}>지금 전화 상담하기 <Fragment set:html={ARROW} /></a>
           <a class="btn btn-line" href="/문의#visit">매장 방문하기</a>

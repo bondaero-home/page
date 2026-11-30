@@ -19,7 +19,7 @@ const description = '청주 오창 커튼 본대로홈 전화 상담·매장 방
     <p class="eyebrow">Contact</p>
     <h1>전화 한 통이면,<br>시작할 수 있어요</h1>
     <p>어디서부터 해야 할지 모르셔도 괜찮아요. “거실 커튼 얼마예요?” 한마디면 충분해요. 대략적인 가격대와 진행 방법을 바로 안내해 드릴게요.</p>
-    <div class="phones"><div><small>매장 전화</small><b>{business.storePhone}</b></div><div><small>휴대폰</small><b>{business.phone}</b></div></div><div class="actions"><a class="btn btn-white" href={`tel:${business.phone}`}>지금 전화 상담하기</a><a class="btn btn-ghost" href="/문의#visit">매장에서 원단 직접 보기</a></div>
+    <div class="phones"><div><small>상담 전화</small><b>{business.phone}</b></div><div><small>매장 전화</small><b>{business.storePhone}</b></div></div><div class="actions"><a class="btn btn-white" href={`tel:${business.phone}`}>지금 전화 상담하기</a><a class="btn btn-ghost" href="/문의#visit">매장에서 원단 직접 보기</a></div>
   </div></div>
 </section>
 
@@ -58,8 +58,8 @@ const description = '청주 오창 커튼 본대로홈 전화 상담·매장 방
         <ul class="infolist">
           <li><b>주소</b><span>{business.address.full}</span></li>
           <li><b>영업시간</b><span>{business.hours.weekdayDisplay}<br>{business.hours.saturdayDisplay}<br>{business.hours.holiday}</span></li>
+          <li><b>상담 전화</b><a href={`tel:${business.phone}`}>{business.phone}</a></li>
           <li><b>매장 전화</b><a href={`tel:${business.storePhone}`}>{business.storePhone}</a></li>
-          <li><b>휴대폰</b><a href={`tel:${business.phone}`}>{business.phone}</a></li>
         </ul>
         <div class="actions"><a class="btn btn-primary" href={`tel:${business.phone}`}>전화 상담 <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a><a class="btn btn-line" href={business.mapUrl} target="_blank" rel="noopener">네이버 지도에서 보기</a></div>
       </div>
@@ -89,7 +89,7 @@ const description = '청주 오창 커튼 본대로홈 전화 상담·매장 방
       <div><p class="eyebrow">About us</p><h2 class="h2">본대로홈은<br>이런 곳이에요</h2></div>
       <p>청주 오창에서 커튼·블라인드를 맞춤 제작·설치하는 동네 전문점이에요. 카탈로그만 보고 추천하는 게 아니라, 원단 소재와 봉제 구조를 직접 다뤄온 경험으로 고객님 집에 맞는 커튼을 함께 정해드려요.</p>
     </div>
-    <div class="creds"><div><b>커튼 전문 12년</b><span>맞춤 커튼·블라인드</span></div><div><b>봉제 경력 30년</b><span>재단·봉제 직접</span></div><div><b>패션디자인산업기사</b><span>국가기술자격</span></div><div><b>양장기능사</b><span>국가기술자격</span></div><div><b>리본아트 사범 2급</b><span>자격</span></div><div><b>홈패션 강사 자격</b><span>자격</span></div><div><b>의류기술진흥경기대회</b><span>동상 수상</span></div><div><b>미싱 직접 보유</b><span>현장 수선 가능</span></div></div>
+    <div class="creds"><div><b>커튼 전문 {business.careerYears}년</b><span>맞춤 커튼·블라인드</span></div><div><b>봉제 경력 30년</b><span>재단·봉제 직접</span></div><div><b>패션디자인산업기사</b><span>국가기술자격</span></div><div><b>양장기능사</b><span>국가기술자격</span></div><div><b>리본아트 사범 2급</b><span>자격</span></div><div><b>홈패션 강사 자격</b><span>자격</span></div><div><b>의류기술진흥경기대회</b><span>동상 수상</span></div><div><b>미싱 직접 보유</b><span>현장 수선 가능</span></div></div>
   </div>
 </section>
 
@@ -98,7 +98,7 @@ const description = '청주 오창 커튼 본대로홈 전화 상담·매장 방
     <p class="eyebrow">Contact us</p>
     <h2 class="h2">궁금한 건<br>전화로 편하게 물어보세요</h2>
     <p>청주·오창·오송 방문 실측 무료. “거실 커튼 얼마예요?” 한마디면 시작이에요.</p>
-    <div class="info"><span>매장 {business.storePhone} · 휴대폰 {business.phone}</span><span>{business.hours.display} · {business.hours.holiday}</span></div>
+    <div class="info"><span>상담 전화 {business.phone} · 매장 {business.storePhone}</span><span>{business.hours.display} · {business.hours.holiday}</span></div>
     <div class="actions">
       <a class="btn btn-primary" href={`tel:${business.phone}`}>지금 전화 상담하기 <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
       <a class="btn btn-line" href="/문의#visit">매장 방문하기</a>

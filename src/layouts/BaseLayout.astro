@@ -39,7 +39,8 @@ const localBusiness = {
   name: business.name,
   description: business.description,
   url: site.origin,
-  telephone: business.storePhone,
+  telephone: business.phoneIntl,
+  foundingDate: business.foundedDate,
   founder: { '@type': 'Person', name: business.owner },
   image: new URL(business.ogImage, site).href,
   priceRange: '₩₩',
@@ -59,10 +60,17 @@ const localBusiness = {
       opens: business.hours.open,
       closes: business.hours.close,
     },
+    // 토요일은 13:00–14:00 휴게라 두 구간으로 나눈다
     {
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: ['Saturday'],
       opens: business.hours.open,
+      closes: business.hours.saturdayBreakStart,
+    },
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Saturday'],
+      opens: business.hours.saturdayBreakEnd,
       closes: business.hours.saturdayClose,
     },
   ],

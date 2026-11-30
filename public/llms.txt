@@ -1,26 +1,41 @@
 # 본대로홈 (Bondaerohome)
 
-> 청주 오창 맞춤 커튼·블라인드 전문점. 커튼 전문 12년, 방문 실측부터 맞춤 제작·설치까지. 청주 오창·오송·청원 지역.
+> 청주 오창 맞춤 커튼·블라인드 전문점. 커튼 전문 17년(2009년 개업), 방문 실측부터 맞춤 제작·설치까지. 청주 오창·오송·청원 지역.
 
 ## 사업자 정보
 - 상호: 본대로홈 (대표 정현숙)
+- 개업: 2009년 7월 6일
 - 지역: 충북 청주시 청원구 오창읍 오창대로 315번지 올리브상가 138호 (우편번호 28120)
 - 서비스 지역: 청주, 오창, 오송, 청원 (방문 실측 무료)
-- 연락처: 상담 050-6686-4878 / 매장 043-218-2554
-- 영업시간: 월~토 10:30–19:00 (일요일·공휴일 휴무)
+- 연락처: 상담 전화 050-6686-4878 / 매장 043-218-2554
+- 영업시간: 화~금 10:30–19:00, 토요일 10:30–17:00 (13:00–14:00 휴게)
+- 휴무: 월·일요일 정기휴무, 공휴일 휴무
 
 ## 취급 제품
 - 커튼: 암막커튼, 쉬폰커튼, 이중커튼
 - 블라인드: 콤비블라인드, 우드블라인드, 롤스크린, 버티컬블라인드, 알루미늄블라인드
 
 ## 주요 페이지
-- 메인: https://bondaerohome.com/
-- 서비스(제품 안내): https://bondaerohome.com/서비스.html
-- 서비스 과정: https://bondaerohome.com/서비스과정.html
-- FAQ: https://bondaerohome.com/FAQ.html
-- 블로그(시공 사례·가이드): https://bondaerohome.com/블로그.html
-- 문의·오시는 길: https://bondaerohome.com/문의.html
+- [메인](https://bondaerohome.com): 본대로홈 소개, 진행 과정, 제품, 가격 안내, 시공 사례와 후기
+- [서비스(제품 안내)](https://bondaerohome.com/서비스): 커튼·블라인드 종류별 특징, 공간별 추천, 가격대
+- [서비스 과정](https://bondaerohome.com/서비스과정): 상담부터 실측·제작·설치까지 6단계, 발주 후 약 1주일
+- [FAQ](https://bondaerohome.com/FAQ): 가격, 방문 실측, 제작 기간, 발주 취소, A/S 등 자주 묻는 질문
+- [커튼 관리 가이드](https://bondaerohome.com/커튼관리): 원단별 세탁 방법과 블라인드 청소법
+- [블로그(시공 사례·가이드)](https://bondaerohome.com/블로그): 시공 사례와 제품 선택 가이드 글 목록
+- [문의·오시는 길](https://bondaerohome.com/문의): 전화 상담, 매장 방문, 영업시간, 오시는 길
 
 ## 블로그
 청주 오창·오송 지역의 실제 커튼·블라인드 시공 사례와 제품 선택 가이드를 제공합니다.
 글 목록과 RSS: https://bondaerohome.com/rss.xml
+
+- [커튼 세탁, 집에서 해도 될까요? 원단별 관리법](https://bondaerohome.com/블로그/curtain-washing-care): 세탁 전 케어 라벨 확인, 쉬폰·암막·형상기억 커튼 세탁 주의점과 블라인드 청소법
+- [청주 커튼 업체 고를 때 꼭 확인할 5가지](https://bondaerohome.com/블로그/how-to-choose-curtain-shop): 실측 방식, 견적 포함 항목, 원단 실물 확인, 수선·A/S, 시공 사례로 비교하는 법
+- [빛은 들어오고 안은 안 비치는 커튼이 있을까요?](https://bondaerohome.com/블로그/light-but-not-see-through-fabric): 비침을 결정하는 원단 요소와 매장에서 확인하는 방법
+- [저층 아파트 사생활 보호, 어떤 커튼이 좋을까요?](https://bondaerohome.com/블로그/low-floor-privacy-curtain): 낮·밤 사생활 보호 방법과 제품별 선택 기준
+- [암막커튼과 쉬폰커튼, 이중으로 달면 뭐가 좋을까요?](https://bondaerohome.com/블로그/blackout-sheer-double-curtain): 이중커튼의 장점, 고려할 점, 잘 맞는 집
+- [커튼 방문 실측, 꼭 해야 하나요? 기장 실수를 막는 방법](https://bondaerohome.com/블로그/why-curtain-measurement): 실측 때 확인하는 것과 기장 정하는 기준
+- [커튼 vs 블라인드, 우리 집엔 뭐가 맞을까요?](https://bondaerohome.com/블로그/curtain-vs-blind): 커튼과 블라인드 비교, 공간별 추천과 선택 기준
+- [30평 아파트 거실 커튼 비용은 무엇에 따라 달라질까요?](https://bondaerohome.com/블로그/living-room-curtain-cost-factors): 창 크기, 원단, 주름 양, 형상기억 가공, 설치 조건에 따른 가격 결정 요소
+- [오창 아파트 입주 전, 커튼은 언제 주문해야 할까요?](https://bondaerohome.com/블로그/when-to-order-curtains-before-move-in): 입주 전 커튼 준비 일정과 체크리스트
+- [커튼과 블라인드, 우리 집엔 뭐가 맞을까 — 공간별로 정리한 선택 기준](https://bondaerohome.com/블로그/curtain-vs-blind-guide): 창의 구조와 생활 동선으로 고르는 공간별 선택 기준
+- [청주 오창 양청리 빌라 원룸 버티컬블라인드 설치 후기 — 사생활 보호와 빛 조절을 한 번에](https://bondaerohome.com/블로그/ochang-vertical-blind-privacy): 오창 양청리 10평 원룸 화이트 버티컬블라인드 시공 사례(시공비 20만 원대, 설치 약 1시간)
