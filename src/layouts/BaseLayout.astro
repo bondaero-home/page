@@ -9,6 +9,7 @@ interface Props {
   image?: string; // 사이트 루트 기준 경로 또는 절대 URL
   ogType?: string;
   noindex?: boolean;
+  robots?: string; // 값을 넘긴 페이지에만 <meta name="robots"> 출력 (예: 태그 페이지 'noindex, follow')
   page?: string; // <body data-page> — 메인은 'home' (공통 스크립트가 메인 전용 기능과 겹치지 않게)
 }
 const {
@@ -17,6 +18,7 @@ const {
   image = business.ogImage,
   ogType = 'website',
   noindex = false,
+  robots,
   page = 'sub',
 } = Astro.props;
 
@@ -79,6 +81,7 @@ const localBusiness = {
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
+    {robots && <meta name="robots" content={robots} />}
     <link rel="canonical" href={canonical} />
 
     <!-- 검색엔진 소유 확인 (business.ts의 siteVerification, 값이 있을 때만 출력) -->

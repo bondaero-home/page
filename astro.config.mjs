@@ -22,6 +22,9 @@ export default defineConfig({
   trailingSlash: 'never',
   integrations: [
     sitemap({
+      // 태그 페이지(/블로그/tag/…)는 noindex라 사이트맵에서 뺀다. 카테고리 페이지는 남긴다.
+      filter: (page) =>
+        !decodeURIComponent(new URL(page).pathname).normalize('NFC').startsWith('/블로그/tag/'),
       serialize(item) {
         const url = new URL(item.url);
         url.pathname = decodeURIComponent(url.pathname).normalize('NFC').replace(/\.html$/, '');

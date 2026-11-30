@@ -26,6 +26,7 @@ const { tag, posts } = Astro.props;
   heading={`#${tag}`}
   lead={`'${tag}' 태그 글 ${posts.length}편`}
   crumb={`#${tag}`}
+  robots="noindex, follow"
 >
   <div class="bcards">
     {posts.map((p) => <BlogCard post={p} />)}

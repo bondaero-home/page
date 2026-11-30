@@ -13,11 +13,12 @@ interface Props {
   lead?: string;
   crumb?: string;
   noindex?: boolean;
+  robots?: string;
 }
-const { metaTitle, metaDescription, eyebrow = 'Our blog', heading, lead, crumb = '블로그', noindex = false } = Astro.props;
+const { metaTitle, metaDescription, eyebrow = 'Our blog', heading, lead, crumb = '블로그', noindex = false, robots } = Astro.props;
 const ARROW = '<svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg>';
 ---
-<BaseLayout title={metaTitle} description={metaDescription} noindex={noindex}>
+<BaseLayout title={metaTitle} description={metaDescription} noindex={noindex} robots={robots}>
   <SiteHeader />
   <main id="main">
     <section class="subhero" aria-label={crumb}>
