@@ -749,7 +749,8 @@ body.lock{overflow:hidden}
 
 /* ---------- 실제 사이트 보강 ---------- */
 /* 영상 첫 프레임이 그려지기 전 검은 화면이 보이지 않도록 poster를 배경으로 깐다 */
-.hero,.hero-video{background:#2b2e28 url(/images/hero-poster-v20-straightened-opening.jpg) center/cover no-repeat}
+.hero,.hero-video{background:#2b2e28 url(/images/hero-poster-v25.jpg) center/cover no-repeat;background-image:image-set(url(/images/hero-poster-v25.webp) type("image/webp"),url(/images/hero-poster-v25.jpg) type("image/jpeg"))}
+@media (max-width:768px){.hero,.hero-video{background-image:url(/images/hero-poster-v25-mobile.webp)}}
 .skip{position:absolute;left:-9999px;top:0;z-index:100;background:var(--primary-deep);color:#fff;padding:10px 16px}
 .skip:focus{left:12px;top:12px}
 /* 블로그 본문 표: 모서리를 둥글게, 좁은 화면에서는 가로 스크롤 */

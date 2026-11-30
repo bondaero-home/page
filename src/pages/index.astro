@@ -13,8 +13,12 @@ const posts = (await getCollection('blog'))
 const dot = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
 
 const ARROW = '<svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg>';
-const POSTER = '/images/hero-poster-v20-straightened-opening.jpg';
-const VIDEO = '/videos/hero-v24-natural-sewing.mp4';
+// 히어로 영상·표지 (2026-11 경량화). 휴대폰(≤768px)은 화면에 보이는 가운데 3:4 영역만 자른 720×960 판을 쓴다.
+// 실제 <source>는 아래 스크립트가 화면 너비를 보고 넣는다 — 휴대폰은 표지가 뜬 뒤(load 이후)에 받는다.
+const POSTER = '/images/hero-poster-v25.webp'; // 1920×1080, 영상 첫 프레임
+const POSTER_MOBILE = '/images/hero-poster-v25-mobile.webp'; // 720×960, 같은 가운데 영역
+const HERO_PC = { webm: '/videos/hero-v25-sewing-1080p.webm', mp4: '/videos/hero-v25-sewing-1080p.mp4' };
+const HERO_MOBILE = { webm: '/videos/hero-v25-sewing-mobile.webm', mp4: '/videos/hero-v25-sewing-mobile.mp4' };
 
 const steps = [
   { h: '매장 방문 또는<br>전화 문의', d: '원하시는 공간과 제품을 편하게 말씀해 주세요', img: 'process-store-interior-v5.webp' },
@@ -57,13 +61,14 @@ const reviews = [
   page="home"
 >
   <Fragment slot="head">
-    <link rel="preload" as="image" href={POSTER} />
+    <link rel="preload" as="image" href={POSTER_MOBILE} type="image/webp" media="(max-width: 768px)" fetchpriority="high" />
+    <link rel="preload" as="image" href={POSTER} type="image/webp" media="(min-width: 769px)" fetchpriority="high" />
   </Fragment>
 
   <SiteHeader />
   <main id="main">
     <section class="hero" aria-label="소개">
-      <video class="hero-video" id="home-hero-video" autoplay muted loop playsinline preload="metadata" poster={POSTER} src={VIDEO} aria-label="본대로홈 맞춤 커튼과 블라인드 소개 영상"></video>
+      <video class="hero-video" id="home-hero-video" autoplay muted loop playsinline preload="none" data-poster-pc={POSTER} data-poster-mobile={POSTER_MOBILE} data-pc-mp4={HERO_PC.mp4} data-pc-webm={HERO_PC.webm} data-mobile-mp4={HERO_MOBILE.mp4} data-mobile-webm={HERO_MOBILE.webm} aria-label="본대로홈 맞춤 커튼과 블라인드 소개 영상"></video>
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="hero-copy">
         <h1><span class="line"><span>우리 집의 분위기를</span></span><span class="line"><span>바꾸는 커튼</span></span></h1>
@@ -159,7 +164,7 @@ const reviews = [
     <section class="video" style={`background-image:url(${POSTER})`} aria-label="본대로홈 소개 영상">
       <button class="play" type="button" aria-label="소개 영상 재생"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg></button>
     </section>
-    <div class="modal" role="dialog" aria-label="소개 영상"><button class="modal-close" type="button" aria-label="닫기">×</button><video controls playsinline preload="none" src={VIDEO}></video></div>
+    <div class="modal" role="dialog" aria-label="소개 영상"><button class="modal-close" type="button" aria-label="닫기">×</button><video controls playsinline preload="none" src={HERO_PC.mp4}></video></div>
 
     <section class="quick">
       <div class="container">
@@ -228,13 +233,36 @@ const reviews = [
   const PAUSE = '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>';
   const PLAY = '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>';
   if (hv && hp) {
-    // 움직임 줄이기를 켠 사용자에게는 자동재생하지 않고 정지 화면(poster)만 보여준다.
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      hv.removeAttribute('autoplay'); hv.pause();
+    // 휴대폰·PC 영상 고르기. <source media>는 오래된 브라우저가 무시하고, 휴대폰의 '표지 먼저' 지연도
+    // 못 하므로 스크립트로 넣는다. 기준(768px)은 site.css의 휴대폰 미디어쿼리와 같다.
+    const isMobile = window.matchMedia('(max-width: 768px)').matches;
+    const kind = isMobile ? 'mobile' : 'pc';
+    hv.poster = hv.dataset[isMobile ? 'posterMobile' : 'posterPc']!;
+    let loaded = false;
+    const loadHero = () => {
+      if (loaded) return; loaded = true;
+      // MP4(H.264)를 먼저 둔다: 모든 브라우저가 재생하고, 같은 크기에서 화질 측정값도 WebM보다 높았다.
+      for (const type of ['mp4', 'webm'] as const) {
+        const s = document.createElement('source');
+        s.src = hv.dataset[kind + type[0].toUpperCase() + type.slice(1)]!;
+        s.type = `video/${type}`;
+        hv.appendChild(s);
+      }
+      hv.preload = 'auto';
+      hv.load();
+    };
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // 움직임 줄이기를 켠 사용자에게는 자동재생하지 않고 정지 화면(poster)만 보여준다. 영상도 받지 않는다.
+    if (reduce) {
+      hv.removeAttribute('autoplay');
       hp.setAttribute('aria-label', '영상 재생'); hp.innerHTML = PLAY;
+    } else if (isMobile && document.readyState !== 'complete') {
+      window.addEventListener('load', loadHero, { once: true }); // 휴대폰: 표지(LCP)가 다 뜬 뒤에 영상
+    } else {
+      loadHero(); // PC: 지금처럼 바로
     }
     hp.addEventListener('click', () => {
-      if (hv.paused) { hv.play(); hp.setAttribute('aria-label', '영상 일시정지'); hp.innerHTML = PAUSE; }
+      if (hv.paused) { loadHero(); hv.play(); hp.setAttribute('aria-label', '영상 일시정지'); hp.innerHTML = PAUSE; }
       else { hv.pause(); hp.setAttribute('aria-label', '영상 재생'); hp.innerHTML = PLAY; }
     });
   }
