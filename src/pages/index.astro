@@ -74,7 +74,7 @@ const reviews = [
     <section class="hero" aria-label="소개">
       <picture class="hero-poster">
         <source media="(max-width: 768px)" srcset={POSTER_MOBILE} type="image/webp" width="720" height="960" />
-        <img src={POSTER} width="1920" height="1080" alt="" fetchpriority="high" loading="eager" />
+        <img src={POSTER} width="1920" height="1080" alt="" fetchpriority="high" loading="eager" data-lcp />
       </picture>
       <video class="hero-video" id="home-hero-video" autoplay muted loop playsinline preload="none" data-pc-mp4={HERO_PC.mp4} data-pc-webm={HERO_PC.webm} data-mobile-mp4={HERO_MOBILE.mp4} data-mobile-webm={HERO_MOBILE.webm} aria-label="본대로홈 맞춤 커튼과 블라인드 소개 영상"></video>
       <div class="hero-shade" aria-hidden="true"></div>
@@ -285,14 +285,27 @@ const reviews = [
   document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => { el.textContent = '0'; io.observe(el); });
 
   /* 아코디언 */
+  // 처음 열려 있는 칸은 높이를 재지 않고 'auto'로 둔다. 페이지를 열 때 높이(scrollHeight)를 읽으면
+  // 브라우저가 배치를 강제로 다시 계산하고(강제 리플로우), 폰트가 바뀐 뒤 글자가 잘릴 수도 있다.
+  // 높이는 사용자가 누를 때만 읽는다. 읽기를 먼저 모두 하고, 쓰기는 그 뒤에 한다.
   const items = Array.from(document.querySelectorAll<HTMLElement>('.acc-item'));
-  const setH = (it: HTMLElement) => { const p = it.querySelector<HTMLElement>('.acc-panel')!; p.style.height = it.classList.contains('open') ? p.scrollHeight + 'px' : '0px'; };
+  const panel = (it: HTMLElement) => it.querySelector<HTMLElement>('.acc-panel')!;
   items.forEach((it) => {
-    setH(it);
+    const p = panel(it);
+    if (it.classList.contains('open')) p.style.height = 'auto';
+    // 펼치기 애니메이션이 끝나면 'auto'로 바꿔, 나중에 글꼴이나 화면 폭이 바뀌어도 높이가 맞게 한다
+    p.addEventListener('transitionend', (e) => { if (e.propertyName === 'height' && it.classList.contains('open')) p.style.height = 'auto'; });
     it.querySelector('button')!.addEventListener('click', () => {
       const was = it.classList.contains('open');
-      items.forEach((o) => { o.classList.remove('open'); o.querySelector('button')!.setAttribute('aria-expanded', 'false'); setH(o); });
-      if (!was) { it.classList.add('open'); it.querySelector('button')!.setAttribute('aria-expanded', 'true'); setH(it); }
+      const opened = items.filter((o) => o.classList.contains('open'));
+      // 읽기
+      const target = was ? 0 : p.scrollHeight;
+      const cur = opened.map((o) => panel(o).offsetHeight);
+      // 쓰기: 'auto'에서는 접히는 애니메이션이 안 되므로 지금 높이(px)로 고정한 뒤 0으로 줄인다
+      opened.forEach((o, i) => { panel(o).style.height = cur[i] + 'px'; });
+      if (opened.length) void panel(opened[0]).offsetHeight; // 누를 때 한 번만: 위 높이를 확정해야 애니메이션이 보인다
+      items.forEach((o) => { o.classList.remove('open'); o.querySelector('button')!.setAttribute('aria-expanded', 'false'); panel(o).style.height = '0px'; });
+      if (!was) { it.classList.add('open'); it.querySelector('button')!.setAttribute('aria-expanded', 'true'); p.style.height = target + 'px'; }
     });
   });
 
@@ -300,10 +313,14 @@ const reviews = [
   const track = document.querySelector<HTMLElement>('.track');
   if (track) {
     const cards = Array.from(track.children) as HTMLElement[]; let pi = 0; let ptimer: number | undefined;
-    const stepW = () => cards[0].offsetWidth + 30;
-    const maxIndex = () => Math.max(0, Math.ceil((track.scrollWidth - (track.parentNode as HTMLElement).clientWidth) / stepW()));
+    // 폭은 넘길 때마다 재지 않고 저장해 둔다. 넘길 때마다 재면 transform을 바꾼 직후에 읽게 되어
+    // 브라우저가 배치를 강제로 다시 계산한다(강제 리플로우). 크기가 바뀔 때만 ResizeObserver로 다시 잰다.
+    const wrap = track.parentNode as HTMLElement;
+    let sw = 0; let maxI = 0;
+    const measure = () => { sw = cards[0].offsetWidth + 30; maxI = Math.max(0, Math.ceil((track.scrollWidth - wrap.clientWidth) / sw)); };
+    if ('ResizeObserver' in window) { const ro = new ResizeObserver(measure); ro.observe(track); ro.observe(wrap); ro.observe(cards[0]); }
     const prestart = () => { clearInterval(ptimer); ptimer = window.setInterval(() => pgo(pi + 1), 4500); };
-    const pgo = (i: number) => { const m = maxIndex(); pi = i > m ? 0 : i < 0 ? m : i; track.style.transform = `translateX(${-pi * stepW()}px)`; prestart(); };
+    const pgo = (i: number) => { if (!sw || !('ResizeObserver' in window)) measure(); pi = i > maxI ? 0 : i < 0 ? maxI : i; track.style.transform = `translateX(${-pi * sw}px)`; prestart(); };
     document.querySelectorAll<HTMLButtonElement>('.proj-nav button').forEach((b) => b.addEventListener('click', () => pgo(pi + +(b.dataset.p || 0))));
     let sx: number | null = null; let moved = false;
     track.addEventListener('pointerdown', (e) => { sx = e.clientX; moved = false; });
@@ -316,7 +333,13 @@ const reviews = [
   const tt = document.querySelector<HTMLElement>('.t-track');
   if (tt) {
     const tc = Array.from(tt.children) as HTMLElement[]; let ti = 0;
-    setInterval(() => { const per = window.innerWidth <= 768 ? 1 : 2; const m = tc.length - per; ti = ti >= m ? 0 : ti + 1; tt.style.transform = `translateX(${-ti * (tc[0].offsetWidth + 30)}px)`; }, 5000);
+    // 카드 폭도 위 캐러셀처럼 저장해 두고 크기가 바뀔 때만 다시 잰다
+    let tw = 0;
+    const tmeasure = () => { tw = tc[0].offsetWidth + 30; };
+    if ('ResizeObserver' in window) new ResizeObserver(tmeasure).observe(tc[0]);
+    // window.innerWidth도 읽을 때 배치를 강제로 계산하게 할 수 있어, 같은 기준(768px)을 matchMedia로 확인한다
+    const narrow = window.matchMedia('(max-width: 768px)');
+    setInterval(() => { if (!tw || !('ResizeObserver' in window)) tmeasure(); const per = narrow.matches ? 1 : 2; const m = tc.length - per; ti = ti >= m ? 0 : ti + 1; tt.style.transform = `translateX(${-ti * tw}px)`; }, 5000);
   }
 
   /* '소개 영상' 칸 배경: CSS 배경은 화면 위치와 상관없이 바로 받아지므로, 화면에 가까워질 때 붙인다 (PC의 고정 배경 효과는 그대로) */

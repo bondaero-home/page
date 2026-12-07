@@ -119,8 +119,32 @@ const localBusiness = {
     <meta name="twitter:image" content={ogImageUrl} />
 
     <!-- Fonts: 자체 호스팅(public/fonts). 글자 범위별로 쪼갠 조각이라 페이지에 필요한 조각만 받는다.
-         @font-face 목록(약 360KB)이 첫 화면을 막지 않도록 print로 받아 두었다가 다 받으면 적용한다. -->
-    <link rel="stylesheet" href="/fonts/fonts-v1.css" media="print" onload="this.media='all'" />
+         @font-face 목록을 붙이면 브라우저가 페이지 전체를 다시 배치하고 폰트 조각을 한꺼번에 받기 시작한다.
+         그래서 첫 화면이 그려진 뒤에 붙인다. 표지 사진(img[data-lcp])이 있는 페이지는 그 사진이 그려진 뒤에 붙인다.
+         (표지 사진이 늦어도 4초 뒤에는 붙인다.) 목록 파일 자체(전송 약 20KB)는 미리 낮은 우선순위로 받아 둔다. -->
+    <link rel="preload" href="/fonts/fonts-v1.css" as="style" fetchpriority="low" />
+    <script is:inline>
+      (function () {
+        var added = false;
+        function add() {
+          if (added) return; added = true;
+          var l = document.createElement('link');
+          l.rel = 'stylesheet'; l.href = '/fonts/fonts-v1.css';
+          document.head.appendChild(l);
+        }
+        // 다음 프레임이 그려진 직후에 붙인다
+        function afterPaint() { requestAnimationFrame(function () { setTimeout(add, 0); }); }
+        function start() {
+          var img = document.querySelector('img[data-lcp]');
+          if (!img || img.complete) return afterPaint();
+          img.addEventListener('load', afterPaint, { once: true });
+          img.addEventListener('error', afterPaint, { once: true });
+          setTimeout(add, 4000);
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
+        else start();
+      })();
+    </script>
     <noscript><link rel="stylesheet" href="/fonts/fonts-v1.css" /></noscript>
 
     <JsonLd schema={localBusiness} />
