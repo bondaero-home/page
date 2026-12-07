@@ -118,14 +118,10 @@ const localBusiness = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Gowun+Batang:wght@700&display=swap"
-    />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    <!-- Fonts: 자체 호스팅(public/fonts). 글자 범위별로 쪼갠 조각이라 페이지에 필요한 조각만 받는다.
+         @font-face 목록(약 360KB)이 첫 화면을 막지 않도록 print로 받아 두었다가 다 받으면 적용한다. -->
+    <link rel="stylesheet" href="/fonts/fonts-v1.css" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="/fonts/fonts-v1.css" /></noscript>
 
     <JsonLd schema={localBusiness} />
     <slot name="head" />
