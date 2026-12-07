@@ -11,10 +11,10 @@ import { business } from '../../data/business';
         <span><b>{business.phone}</b><small>매장 {business.storePhone}</small></span>
       </a>
     </div>
-    <div><h4>페이지</h4><ul><li><a href="/">메인</a></li><li><a href="/서비스">서비스</a></li><li><a href="/서비스과정">서비스 과정</a></li><li><a href="/FAQ">FAQ</a></li><li><a href="/커튼관리">커튼 관리</a></li></ul></div>
-    <div><h4>제품</h4><ul><li><a href="/서비스#blackout">암막커튼</a></li><li><a href="/서비스#sheer">쉬폰커튼</a></li><li><a href="/서비스#double">이중커튼</a></li><li><a href="/서비스#blinds">블라인드</a></li></ul></div>
-    <div><h4>바로가기</h4><ul><li><a href="/블로그">블로그</a></li><li><a href="/블로그#cases">시공사례</a></li><li><a href="/문의">문의</a></li><li><a href={business.mapUrl} target="_blank" rel="noopener">네이버 지도</a></li></ul></div>
-    <div><h4>매장 안내</h4><ul><li>{business.address.full}</li><li>{business.hours.weekdayDisplay}<br />{business.hours.saturdayDisplay}</li><li>{business.hours.holiday}</li></ul></div>
+    <div><h3 class="ft-title">페이지</h3><ul><li><a href="/">메인</a></li><li><a href="/서비스">서비스</a></li><li><a href="/서비스과정">서비스 과정</a></li><li><a href="/FAQ">FAQ</a></li><li><a href="/커튼관리">커튼 관리</a></li></ul></div>
+    <div><h3 class="ft-title">제품</h3><ul><li><a href="/서비스#blackout">암막커튼</a></li><li><a href="/서비스#sheer">쉬폰커튼</a></li><li><a href="/서비스#double">이중커튼</a></li><li><a href="/서비스#blinds">블라인드</a></li></ul></div>
+    <div><h3 class="ft-title">바로가기</h3><ul><li><a href="/블로그">블로그</a></li><li><a href="/블로그#cases">시공사례</a></li><li><a href="/문의">문의</a></li><li><a href={business.mapUrl} target="_blank" rel="noopener">네이버 지도</a></li></ul></div>
+    <div><h3 class="ft-title">매장 안내</h3><ul><li>{business.address.full}</li><li>{business.hours.weekdayDisplay}<br />{business.hours.saturdayDisplay}</li><li>{business.hours.holiday}</li></ul></div>
   </div>
   <div class="container ft-bottom">© {new Date().getFullYear()} {business.name} · 대표 {business.owner} · 사업자등록 {business.bizRegistration}</div>
 </footer>
