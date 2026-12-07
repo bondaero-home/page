@@ -5,7 +5,7 @@ import { business } from './business';
 // 답변(a)에는 페이지 내부 링크가 포함될 수 있어 HTML 문자열로 보관한다.
 // 페이지 내부 링크 스타일 헬퍼(원본 L 컴포넌트와 동일한 인라인 스타일).
 const linkStyle =
-  'color:var(--primary);font-weight:600;text-decoration:none;border-bottom:1px solid color-mix(in srgb, var(--primary) 35%, transparent)';
+  'color:var(--primary-strong);font-weight:600;text-decoration:none;border-bottom:1px solid color-mix(in srgb, var(--primary) 35%, transparent)';
 const l = (href: string, text: string) => `<a href="${href}" style="${linkStyle}">${text}</a>`;
 
 export interface FaqItem {
