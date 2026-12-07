@@ -250,7 +250,7 @@ h1,h2,h3,h4{color:var(--ink);margin:0;font-weight:700;letter-spacing:-.04em}
   .logo span{font-size:20px}.logo img{width:28px;height:28px}
   .h2{font-size:30px}
   .eyebrow{font-size:12px;letter-spacing:3px;margin-bottom:14px}
-  .hero{height:auto;aspect-ratio:9/12;min-height:520px}
+  .hero{width:100%;height:auto;aspect-ratio:9/12;min-height:520px} /* width 없으면 min-height가 비율을 타고 최소 폭 390px로 넘어가 좁은 휴대폰에서 좌우로 밀린다 */
   .hero-copy{left:20px;right:20px;bottom:48px}
   .hero-copy h1{font-size:38px}
   .hero-copy p{font-size:16px;margin:14px 0 24px}
