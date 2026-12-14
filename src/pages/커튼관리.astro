@@ -6,6 +6,7 @@ import SiteHeader from '../components/site/SiteHeader.astro';
 import SiteFooter from '../components/site/SiteFooter.astro';
 import JsonLd from '../components/seo/JsonLd.astro';
 import { business } from '../data/business';
+import { altFor } from '../data/imageAlts';
 
 const title = '커튼 세탁 방법 | 원단별 관리 가이드 - 본대로홈';
 const description =
@@ -42,7 +43,7 @@ const PHONE_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" 
   <SiteHeader />
   <main id="main" class="care">
     <section class="subhero subhero-short subhero-readable" aria-label="커튼 관리 가이드">
-      <img src="/images/service-sheer-v3.webp" alt="" />
+      <img src="/images/service-sheer-v3.webp" alt={altFor("service-sheer-v3.webp")} />
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="wrap"><div class="container">
         <div class="crumb"><a href="/">홈</a> / 커튼 관리</div>

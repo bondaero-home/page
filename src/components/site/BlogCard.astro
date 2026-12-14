@@ -9,7 +9,7 @@ const d = data.pubDate;
 const dot = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
 ---
 <a class="bcard" data-cat={data.category} href={`/블로그/${post.id}`}>
-  <div class="im"><Image src={data.heroImage} alt="" width={720} height={540} loading="lazy" /></div>
+  <div class="im"><Image src={data.heroImage} alt={data.heroImageAlt} width={720} height={540} loading="lazy" /></div>
   <div class="pills">
     <span class:list={['pill', { cat: data.category === '시공사례' }]}>{data.category}</span>
     {data.tags[0] && <span class="pill soft">#{data.tags[0]}</span>}

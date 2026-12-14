@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/site/SiteHeader.astro';
 import SiteFooter from '../components/site/SiteFooter.astro';
 import { business } from '../data/business';
+import { altFor } from '../data/imageAlts';
 
 const title = '문의 — 전화 상담 및 매장 방문 안내 | 본대로홈 (청주 오창)';
 const description = '청주 오창 커튼 본대로홈 전화 상담·매장 방문 안내. 주소·영업시간·오시는 길. 오창·청주·오송 방문 실측 무료.';
@@ -37,7 +38,7 @@ const description = '청주 오창 커튼 본대로홈 전화 상담·매장 방
 
 <section class="sec">
   <div class="container visit2" id="visit">
-    <div class="img-zoom"><img src="/images/contact-store-interior-v3.webp" alt="본대로홈 매장에 전시된 커튼과 원단 샘플" loading="lazy"></div>
+    <div class="img-zoom"><img src="/images/contact-store-interior-v3.webp" alt={altFor("contact-store-interior-v3.webp")} loading="lazy"></div>
     <div>
       <p class="eyebrow">Visit our store</p>
       <h2 class="h2">원단은 직접 보고<br>고르는 게 제일 정확해요</h2>

@@ -4,6 +4,7 @@ import BaseLayout from './BaseLayout.astro';
 import SiteHeader from '../components/site/SiteHeader.astro';
 import SiteFooter from '../components/site/SiteFooter.astro';
 import { business } from '../data/business';
+import { altFor } from '../data/imageAlts';
 
 interface Props {
   metaTitle: string;
@@ -22,7 +23,7 @@ const ARROW = '<svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="curren
   <SiteHeader />
   <main id="main">
     <section class="subhero" aria-label={crumb}>
-      <img src="/images/case-living-sheer-ochang-v5.webp" alt="" />
+      <img src="/images/case-living-sheer-ochang-v5.webp" alt={altFor("case-living-sheer-ochang-v5.webp")} />
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="wrap"><div class="container">
         <div class="crumb"><a href="/">홈</a> / {crumb === '블로그' ? '블로그' : <Fragment><a href="/블로그">블로그</a> / {crumb}</Fragment>}</div>

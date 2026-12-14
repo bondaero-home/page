@@ -212,7 +212,7 @@ const CHEV = '<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill=
           <h2 id="related-heading">{isCase ? '비슷한 고민의 다른 글' : '함께 보면 좋은 글'}</h2>
           <div class="prel-grid">
             {relatedCards.map(({ p, img }) => (
-              <a href={`/블로그/${p.id}`}><div class="im"><img src={img} alt="" loading="lazy" /></div><span>{p.data.category} · {dot(p.data.pubDate)}</span><strong>{p.data.title}</strong></a>
+              <a href={`/블로그/${p.id}`}><div class="im"><img src={img} alt={p.data.heroImageAlt} loading="lazy" /></div><span>{p.data.category} · {dot(p.data.pubDate)}</span><strong>{p.data.title}</strong></a>
             ))}
           </div>
         </section>

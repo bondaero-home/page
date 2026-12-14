@@ -5,6 +5,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/site/SiteHeader.astro';
 import SiteFooter from '../components/site/SiteFooter.astro';
 import { business } from '../data/business';
+import { altFor } from '../data/imageAlts';
 
 const posts = (await getCollection('blog'))
   .filter((p) => !p.data.draft)
@@ -74,7 +75,7 @@ const reviews = [
     <section class="hero" aria-label="소개">
       <picture class="hero-poster">
         <source media="(max-width: 768px)" srcset={POSTER_MOBILE} type="image/webp" width="720" height="960" />
-        <img src={POSTER} width="1920" height="1080" alt="" fetchpriority="high" loading="eager" data-lcp />
+        <img src={POSTER} width="1920" height="1080" alt={altFor(POSTER)} fetchpriority="high" loading="eager" data-lcp />
       </picture>
       <video class="hero-video" id="home-hero-video" autoplay muted loop playsinline preload="none" data-pc-mp4={HERO_PC.mp4} data-pc-webm={HERO_PC.webm} data-mobile-mp4={HERO_MOBILE.mp4} data-mobile-webm={HERO_MOBILE.webm} aria-label="본대로홈 맞춤 커튼과 블라인드 소개 영상"></video>
       <div class="hero-shade" aria-hidden="true"></div>
@@ -114,7 +115,7 @@ const reviews = [
     </section>
     <section class="steps" aria-label="서비스 과정 6단계">
       {steps.map((s, i) => (
-        <a class="step" href={`/서비스과정#step-${i + 1}`}><div class="step-bg"><img src={w(s.img, 1200)} srcset={`${w(s.img, 640)} 640w, ${w(s.img, 1200)} 1200w`} sizes="(max-width: 768px) calc(100vw - 40px), 860px" alt="" loading="lazy" decoding="async" /></div><div class="step-body"><div class="step-num">{String(i + 1).padStart(2, '0')}</div><h3 set:html={s.h} /><p class="step-desc">{s.d}</p><span class="step-more">자세히 보기 →</span></div></a>
+        <a class="step" href={`/서비스과정#step-${i + 1}`}><div class="step-bg"><img src={w(s.img, 1200)} srcset={`${w(s.img, 640)} 640w, ${w(s.img, 1200)} 1200w`} sizes="(max-width: 768px) calc(100vw - 40px), 860px" alt={altFor(s.img)} loading="lazy" decoding="async" /></div><div class="step-body"><div class="step-num">{String(i + 1).padStart(2, '0')}</div><h3 set:html={s.h} /><p class="step-desc">{s.d}</p><span class="step-more">자세히 보기 →</span></div></a>
       ))}
     </section>
 
@@ -128,7 +129,7 @@ const reviews = [
         </div>
         <div class="svc-list">
           {services.map((s) => (
-            <a class="svc" href={`/서비스#${s.id}`}><div class="thumb"><img src={w(s.img, 240)} alt="" loading="lazy" decoding="async" /></div><div><h3>{s.t}</h3><p>{s.d}</p><small>{s.s}</small></div></a>
+            <a class="svc" href={`/서비스#${s.id}`}><div class="thumb"><img src={w(s.img, 240)} alt={altFor(s.img)} loading="lazy" decoding="async" /></div><div><h3>{s.t}</h3><p>{s.d}</p><small>{s.s}</small></div></a>
           ))}
         </div>
       </div>
@@ -207,7 +208,7 @@ const reviews = [
         <div class="blog-grid">
           {posts.map((p) => (
             <a class="post" href={`/블로그/${p.id}`}>
-              <div class="img-zoom"><Image src={p.data.heroImage} alt="" width={720} height={480} loading="lazy" /></div>
+              <div class="img-zoom"><Image src={p.data.heroImage} alt={p.data.heroImageAlt} width={720} height={480} loading="lazy" /></div>
               <div class="meta">{dot(p.data.pubDate)} <i></i> {p.data.category}</div>
               <h3>{p.data.title}</h3>
               <p>{p.data.description}</p>

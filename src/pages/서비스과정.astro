@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/site/SiteHeader.astro';
 import SiteFooter from '../components/site/SiteFooter.astro';
 import { business } from '../data/business';
+import { altFor } from '../data/imageAlts';
 
 const title = '상담부터 설치까지 — 서비스 진행 과정 | 본대로홈 (청주 오창)';
 const description = '매장 상담 → 원단 확인 → 방문 실측 → 맞춤 제작 → 설치. 발주 후 약 일주일 안에 설치까지. 청주·오창·오송 방문 실측 무료, 오창 커튼 전문점.';
@@ -12,7 +13,7 @@ const description = '매장 상담 → 원단 확인 → 방문 실측 → 맞�
   <SiteHeader />
   <main id="main">
 <section class="subhero subhero-bright" aria-label="서비스 과정">
-  <img src="/images/process-hero-install.webp" alt="">
+  <img src="/images/process-hero-install.webp" alt={altFor("process-hero-install.webp")}>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap"><div class="container">
     <div class="crumb"><a href="/">홈</a> / 서비스 과정</div>
@@ -45,22 +46,22 @@ const description = '매장 상담 → 원단 확인 → 방문 실측 → 맞�
   <div class="container">
     <div class="sec-head"><div><p class="eyebrow">Step by step</p><h2 class="h2">단계별로<br>자세히 보면</h2></div><p>맞춤 제작 특성상 발주 후에는 취소가 어렵습니다. 그래서 발주 전 단계에서 충분히 보고, 재고, 상의해요.</p></div>
     <article class="sd" id="step-1">
-      <div class="img-zoom"><img src="/images/process-store-interior-v5.webp" alt="매장 방문 또는 전화 문의" loading="lazy"></div>
+      <div class="img-zoom"><img src="/images/process-store-interior-v5.webp" alt={altFor("process-store-interior-v5.webp")} loading="lazy"></div>
       <div><div class="big">01</div><p class="eyebrow" style="margin-bottom:10px">Step 01</p><h3>매장 방문 또는 전화 문의</h3><p>편한 방법으로 시작하세요. 전화로 “거실 커튼 얼마예요?” 하고 물어보셔도 되고, 매장에 들러 원단을 먼저 보셔도 돼요.</p><p>전화로 대략적인 가격대와 진행 방법을 먼저 안내해 드려요.</p><a class="btn btn-primary" href={`tel:${business.phone}`}>지금 전화 상담하기 <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a></div>
     </article><article class="sd" id="step-2">
-      <div class="img-zoom"><img src="/images/process-fabric-sample-v2.webp" alt="원단 샘플 확인 · 상품 결정" loading="lazy"></div>
+      <div class="img-zoom"><img src="/images/process-fabric-sample-v2.webp" alt={altFor("process-fabric-sample-v2.webp")} loading="lazy"></div>
       <div><div class="big">02</div><p class="eyebrow" style="margin-bottom:10px">Step 02</p><h3>원단 샘플 확인 · 상품 결정</h3><p>온라인 사진과 실물은 다를 수 있어요. 그래서 매장에서 실제 원단의 두께·질감·색을 직접 만져보고 고르시는 걸 권해드려요.</p><p>암막·쉬폰·이중커튼, 콤비·우드·롤스크린·알루미늄블라인드 중 공간에 맞는 제품을 함께 정해요.</p><a class="btn btn-line" href="/문의#visit">매장에서 원단 보기 <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a></div>
     </article><article class="sd" id="step-3">
-      <div class="img-zoom"><img src="/images/process-measure-v3.webp" alt="방문 실측" loading="lazy"></div>
+      <div class="img-zoom"><img src="/images/process-measure-v3.webp" alt={altFor("process-measure-v3.webp")} loading="lazy"></div>
       <div><div class="big">03</div><p class="eyebrow" style="margin-bottom:10px">Step 03</p><h3>방문 실측</h3><p>댁으로 직접 찾아가 창의 정확한 크기를 재요. 동시에 창이 어느 방향을 보는지, 기존 인테리어 색감은 어떤지까지 보고 어울리는 제품과 색을 함께 정해요.</p><p>기장이 잘못 나오면 다시 방문해야 하니까, 처음 실측에서 꼼꼼히 봐서 재방문을 줄여요.</p><p class="callout">청주·오창·오송 지역은 방문 실측이 무료예요. 그 외 지역은 전화로 문의해 주세요.</p><a class="btn btn-primary" href={`tel:${business.phone}`}>지금 전화로 일정 잡기 <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a></div>
     </article><article class="sd" id="step-4">
-      <div class="img-zoom"><img src="/images/process-order-fabric-v2.webp" alt="공장 발주" loading="lazy"></div>
+      <div class="img-zoom"><img src="/images/process-order-fabric-v2.webp" alt={altFor("process-order-fabric-v2.webp")} loading="lazy"></div>
       <div><div class="big">04</div><p class="eyebrow" style="margin-bottom:10px">Step 04</p><h3>공장 발주</h3><p>실측한 사이즈와 결정한 사양 그대로 공장에 주문을 넣어요.</p><p>본대로홈은 중간 유통 단계를 거치지 않고 공장과 직접 거래해요. 그래서 같은 원단·사양이라도 가격 거품을 덜어낼 수 있어요.</p></div>
     </article><article class="sd" id="step-5">
-      <div class="img-zoom"><img src="/images/process-sewing-factory.webp" alt="맞춤 제작" loading="lazy"></div>
+      <div class="img-zoom"><img src="/images/process-sewing-factory.webp" alt={altFor("process-sewing-factory.webp")} loading="lazy"></div>
       <div><div class="big">05</div><p class="eyebrow" style="margin-bottom:10px">Step 05</p><h3>맞춤 제작</h3><p>공장에서 고객님 창 사이즈에 맞게 재단·봉제해요.</p><p>본대로홈은 미싱을 직접 보유하고 있어서, 기장이 안 맞거나 손볼 곳이 생기면 공장에 다시 보내지 않고 현장에서 바로 처리해요.</p></div>
     </article><article class="sd" id="step-6">
-      <div class="img-zoom"><img src="/images/process-install-curtain-v4.webp" alt="설치" loading="lazy"></div>
+      <div class="img-zoom"><img src="/images/process-install-curtain-v4.webp" alt={altFor("process-install-curtain-v4.webp")} loading="lazy"></div>
       <div><div class="big">06</div><p class="eyebrow" style="margin-bottom:10px">Step 06</p><h3>설치</h3><p>약속한 날에 방문해 설치까지 마무리해요. 발주부터 설치까지 보통 일주일 안이에요.</p></div>
     </article>
   </div>
