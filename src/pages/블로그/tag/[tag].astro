@@ -28,6 +28,7 @@ const { tag, posts } = Astro.props;
   crumb={`#${tag}`}
   robots="noindex, follow"
 >
+  <h2 class="sr-only">글 목록</h2>
   <div class="bcards">
     {posts.map((p) => <BlogCard post={p} />)}
   </div>

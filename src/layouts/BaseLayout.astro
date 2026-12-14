@@ -129,6 +129,8 @@ const localBusiness = {
          @font-face 목록을 붙이면 브라우저가 페이지 전체를 다시 배치하고 폰트 조각을 한꺼번에 받기 시작한다.
          그래서 첫 화면이 그려진 뒤에 붙인다. 표지 사진(img[data-lcp])이 있는 페이지는 그 사진이 그려진 뒤에 붙인다.
          (표지 사진이 늦어도 4초 뒤에는 붙인다.) 목록 파일 자체(전송 약 20KB)는 미리 낮은 우선순위로 받아 둔다. -->
+    <!-- 로고 '본대로홈' 4글자만 담은 글꼴(약 2KB, Gowun Batang 700 서브셋). 큰 글꼴 목록을 기다리지 않고 바로 받아 로고가 기본 글꼴로 보이는 시간을 줄인다. -->
+    <link rel="preload" href="/fonts/bondaero-logo-v1/logo-v1.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/fonts-v1.css" as="style" fetchpriority="low" />
     <script is:inline>
       (function () {

@@ -27,6 +27,7 @@ const { category, posts } = Astro.props;
   lead={`'${category}' 카테고리 글 ${posts.length}편`}
   crumb={category}
 >
+  <h2 class="sr-only">글 목록</h2>
   <div class="bcards">
     {posts.map((p) => <BlogCard post={p} />)}
   </div>
