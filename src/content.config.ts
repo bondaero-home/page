@@ -51,6 +51,10 @@ const blog = defineCollection({
       pubDate: 필수('필수 항목: pubDate(발행일)가 없습니다.').pipe(
         z.coerce.date({ errorMap: () => ({ message: 'pubDate(발행일) 형식이 올바르지 않습니다. 예: 2026-07-06' }) }),
       ),
+      // 선택: 글을 크게 고친 날. 있으면 JSON-LD dateModified에 쓰고, 없으면 pubDate를 쓴다.
+      updatedDate: z.coerce
+        .date({ errorMap: () => ({ message: 'updatedDate(수정일) 형식이 올바르지 않습니다. 예: 2026-12-14' }) })
+        .optional(),
       category: z.custom<'시공사례' | '가이드'>((v) => v === '시공사례' || v === '가이드', {
         message: '필수 항목: category(카테고리)는 "시공사례" 또는 "가이드"만 가능합니다.',
       }),

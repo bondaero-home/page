@@ -125,4 +125,4 @@ draft: false
 
 - [커튼·블라인드 종류와 선택 가이드](/서비스)
 - [오창 아파트 입주 전, 커튼은 언제 주문해야 할까요?](/블로그/when-to-order-curtains-before-move-in)
-- [커튼과 블라인드, 우리 집엔 뭐가 맞을까](/블로그/curtain-vs-blind-guide)
+- [커튼과 블라인드, 우리 집엔 뭐가 맞을까](/블로그/curtain-vs-blind)

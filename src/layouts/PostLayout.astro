@@ -74,7 +74,7 @@ const blogPosting = {
   description: data.description,
   image: [heroAbs],
   datePublished: data.pubDate.toISOString(),
-  dateModified: data.pubDate.toISOString(),
+  dateModified: (data.updatedDate ?? data.pubDate).toISOString(),
   inLanguage: 'ko-KR',
   keywords: data.tags.join(', '),
   articleSection: data.category,
