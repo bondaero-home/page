@@ -84,6 +84,13 @@ const localBusiness = {
 <!doctype html>
 <html lang="ko">
   <head>
+    <!-- Google 태그 관리자 (GTM-WTLRTD3S). GTM 관리 화면 '직접 설치' 코드 그대로, <head> 바로 다음에 둔다. -->
+    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-WTLRTD3S"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
