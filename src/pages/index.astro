@@ -7,10 +7,10 @@ import SiteFooter from '../components/site/SiteFooter.astro';
 import { business } from '../data/business';
 import { altFor } from '../data/imageAlts';
 
-const posts = (await getCollection('blog'))
+const allPosts = (await getCollection('blog'))
   .filter((p) => !p.data.draft)
-  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
-  .slice(0, 3);
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+const posts = allPosts.slice(0, 3);
 const dot = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
 
 const ARROW = '<svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg>';
@@ -48,12 +48,17 @@ const price = [
   ['형상기억', '주름 형태 유지 가공 여부'],
   ['설치 포함', '방문 설치비 포함 견적'],
 ];
-const cases = [
+// 최근 시공 사례: 블로그의 시공사례 글이 최신순으로 먼저 나오고, 모자란 칸을 아래 고정 카드로 채운다.
+// 홈에 올리지 않을 글은 HOLD에 적는다. (양청리 글은 사진이 본문 내용과 맞지 않아 사장님 확인 대기 중)
+const CASE_SLOTS = 4;
+const HOLD = ['ochang-vertical-blind-privacy'];
+const casePosts = allPosts.filter((p) => p.data.category === '시공사례' && !HOLD.includes(p.id)).slice(0, CASE_SLOTS);
+const fixedCases = [
   { href: '/블로그/light-but-not-see-through-fabric', img: 'case-living-sheer-ochang-v5.webp', alt: '오창 30평 거실 쉬폰커튼', t: '거실 쉬폰커튼', area: '청주 오창', meta: '30평 / 자연 채광' },
   { href: '/블로그/blackout-sheer-double-curtain', img: 'case-bedroom-blackout-osong-v3.webp', alt: '오송 24평 안방 암막커튼', t: '안방 암막커튼', area: '청주 오송', meta: '24평 / 빛 차단' },
   { href: '/블로그/blackout-sheer-double-curtain', img: 'case-living-double-ochang-v3.webp', alt: '오창 33평 거실 이중커튼', t: '거실 이중커튼 (암막+쉬폰)', area: '청주 오창', meta: '33평 / 호텔식' },
   { href: '/블로그/curtain-vs-blind', img: 'case-office-combi-v2.webp', alt: '사무실 콤비블라인드', t: '사무실 콤비블라인드', area: '최근 시공', meta: '사무실 / 채광 조절' },
-];
+].slice(0, CASE_SLOTS - casePosts.length);
 const reviews = [
   { a: 'K', q: '대표님과 함께 고민하고 완성해 가는 과정이 즐거웠습니다.', who: '청주 오창 K씨', src: '30평 거실 쉬폰커튼 · 네이버 플레이스 리뷰' },
   { a: 'J', q: '가격이 합리적이고 직접 수선해 주셔서 빠르게 마무리되었어요.', who: '청주 오송 J씨', src: '안방 암막커튼 · 구글 리뷰' },
@@ -162,7 +167,10 @@ const reviews = [
       </div>
       <div class="track-wrap">
         <div class="track">
-          {cases.map((c) => (
+          {casePosts.map((p) => (
+            <a class="proj" href={`/블로그/${p.id}`}><div class="img-zoom"><Image src={p.data.heroImage} alt={p.data.heroImageAlt} width={940} height={720} draggable="false" loading="lazy" decoding="async" /></div><h3>{p.data.product}</h3><div class="cat"><b>{p.data.location}</b> / {[p.data.area, p.data.buildingType].filter(Boolean).join(' · ')}</div></a>
+          ))}
+          {fixedCases.map((c) => (
             <a class="proj" href={c.href}><div class="img-zoom"><img src={`/images/${c.img}`} alt={c.alt} draggable="false" loading="lazy" decoding="async" /></div><h3>{c.t}</h3><div class="cat"><b>{c.area}</b> / {c.meta}</div></a>
           ))}
         </div>

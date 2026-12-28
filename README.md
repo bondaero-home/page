@@ -57,9 +57,9 @@ public/
 | description | "…" | 검색 노출용 요약(메타) |
 | pubDate | 2026-07-06 | 발행일 |
 | category | "시공사례" | 시공사례 / 가이드 |
-| location | "청주 오창 양청리" | 지역 |
-| buildingType / area / product | "빌라 원룸" / "10평" / "화이트 버티컬블라인드" | |
-| cost / installTime / leadTime | "20만 원대" / "약 1시간" / "주문 후 제작 3일" | |
+| location | "청주 오창 양청리" | 지역 (시공사례만) |
+| buildingType / product | "빌라 원룸" / "화이트 버티컬블라인드" | 시공사례만 |
+| area / cost / installTime / leadTime | "10평" / "20만 원대" / "약 1시간" / "주문 후 제작 3일" | **선택.** 모르면 줄째 지운다(지어내지 않는다). 화면에서도 그 줄이 빠진다 |
 | tags | ["오창블라인드", …] | 검색 키워드 |
 | heroImage | "./images/xxx.webp" | 대표 이미지 |
 | heroImageAlt | "지역+공간+제품+장면" | 대표 이미지 설명 |
@@ -75,6 +75,13 @@ public/
 ### 방법 B — 관리자 CMS (사장님)
 `bondaerohome.com/admin` 에서 브라우저로 글 작성 → GitHub 자동 커밋 → 자동 재배포.
 **이미 연동돼 있어 바로 쓸 수 있습니다.** 설정은 [`public/admin/config.yml`](public/admin/config.yml) 참고.
+
+### 방법 C — 현장 메모와 사진으로 시공사례 쓰기 (Claude Code)
+Claude Code에서 `/curtain-case`를 실행하고 현장 메모와 사진을 주면 검수용 초안을 만듭니다. 승인하기 전에는 저장소에 아무것도 넣지 않습니다.
+절차는 [`.claude/skills/curtain-case/SKILL.md`](.claude/skills/curtain-case/SKILL.md)에 있습니다. 원본 사진·메모·초안은 저장소 바깥 `../시공사례_작업/<slug>/`에 보관됩니다.
+
+- 홈 "최근 시공 사례"는 시공사례 글이 최신순으로 먼저 나오고, 4칸에 모자란 만큼 고정 카드로 채웁니다(`src/pages/index.astro`). 홈에 올리지 않을 글은 같은 파일의 `HOLD`에 적습니다.
+- 시공사례의 공유용(OG) 이미지는 대표 사진이 1200×630 이상이면 그 크기로 자동으로 잘라 만듭니다.
 
 ## SEO / GEO
 

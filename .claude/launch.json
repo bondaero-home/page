@@ -6,6 +6,12 @@
       "runtimeExecutable": "/bin/bash",
       "runtimeArgs": ["-c", "PATH=/opt/homebrew/bin:$PATH /opt/homebrew/bin/npm run dev"],
       "port": 4321
+    },
+    {
+      "name": "case-preview",
+      "runtimeExecutable": "/bin/bash",
+      "runtimeArgs": ["-c", "PATH=/opt/homebrew/bin:$PATH node .claude/skills/curtain-case/scripts/case.mjs serve"],
+      "port": 4324
     }
   ]
 }
