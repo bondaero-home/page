@@ -369,7 +369,12 @@ async function screens(slug) {
         const wait = (ms) => new Promise((r) => setTimeout(r, ms));
         for (let y = 0; y < document.body.scrollHeight; y += 400) { scrollTo(0, y); await wait(60); }
         const imgs = [...document.images].filter((i) => i.currentSrc || i.getAttribute('src'));
+        // 캐러셀에서 옆으로 밀려난 사진은 스크롤해도 안 불러온다(lazy). 깨진 것으로 잘못 세지 않게 모두 불러온다
+        imgs.forEach((i) => { i.loading = 'eager'; });
+        await wait(50);
         await Promise.race([Promise.all(imgs.map((i) => i.complete || new Promise((r) => { i.onload = i.onerror = r; }))), wait(8000)]);
+        // 다 받은 뒤에도 그려지기 전이면 캡처에 빈칸으로 나온다
+        await Promise.race([Promise.all(imgs.map((i) => { i.decoding = 'sync'; return i.decode().catch(() => {}); })), wait(8000)]);
         await document.fonts.ready;
         scrollTo(0, 0); await wait(300);
         const vw = document.documentElement.clientWidth;
