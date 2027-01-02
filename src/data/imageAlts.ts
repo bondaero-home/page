@@ -16,7 +16,7 @@ export const IMAGE_ALT: Record<string, string> = {
   // 페이지 상단 대표 사진
   'hero-poster-v25': '회색·잎무늬·레이스 커튼이 나란히 걸린 앞 탁자에 놓인 라탄 바구니',
   'hero-curtain-v2': '아파트가 내다보이는 거실 창 네 칸에 흰색 쉬폰커튼을 친 모습, 오른쪽에 소파',
-  'process-hero-install': '높은 창에 회색 콤비블라인드 세 개를 달고 사다리 위에서 마무리하는 설치 모습',
+  'process-hero-install-v2': '그레이 커튼을 단 통창 옆, 나무 벽 모서리에서 사다리에 올라 설치하는 작업자의 뒷모습',
   'contact-store-interior-v3': '본대로홈 매장에 전시된 커튼과 원단 샘플',
   'case-living-sheer-ochang-v5': '베이지색 가죽 소파가 놓인 거실 통창에 흰색 쉬폰커튼을 친 모습',
 
